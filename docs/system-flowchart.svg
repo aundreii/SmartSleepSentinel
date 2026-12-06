@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2500" viewBox="0 0 1400 2500">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#3f4650"/></marker>
+    <marker id="yes" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#159447"/></marker>
+    <marker id="no" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d73535"/></marker>
+    <style>
+      .shape{fill:#fff;stroke:#3f4650;stroke-width:3}
+      .text{font-family:Arial,sans-serif;font-size:25px;fill:#20242a;text-anchor:middle}
+      .small{font-family:Arial,sans-serif;font-size:21px;fill:#20242a;text-anchor:middle}
+      .title{font-family:Arial,sans-serif;font-size:34px;font-weight:700;fill:#111;text-anchor:middle}
+      .line{fill:none;stroke:#3f4650;stroke-width:3;marker-end:url(#arrow)}
+      .yesline{fill:none;stroke:#159447;stroke-width:3;marker-end:url(#yes)}
+      .noline{fill:none;stroke:#d73535;stroke-width:3;marker-end:url(#no)}
+      .label{font-family:Arial,sans-serif;font-size:20px;font-weight:700}
+      .connector{fill:#fff;stroke:#3f4650;stroke-width:3}
+    </style>
+  </defs>
+
+  <rect width="1400" height="2500" fill="white"/>
+  <text x="700" y="55" class="title">Procedural Flowchart of the Smart Sleep Sentinel System</text>
+
+  <!-- Main spine -->
+  <rect x="575" y="95" width="250" height="72" rx="36" class="shape"/>
+  <text x="700" y="140" class="text">START</text>
+  <path d="M700 167 V205" class="line"/>
+
+  <polygon points="555,205 845,205 805,285 595,285" class="shape"/>
+  <text x="700" y="252" class="text">Open Smart Sleep Sentinel</text>
+  <path d="M700 285 V325" class="line"/>
+
+  <rect x="525" y="325" width="350" height="80" class="shape"/>
+  <text x="700" y="358" class="small"><tspan x="700">Landing page</tspan><tspan x="700" dy="27">Sign in / Create account</tspan></text>
+  <path d="M700 405 V450" class="line"/>
+
+  <polygon points="700,450 835,530 700,610 565,530" class="shape"/>
+  <text x="700" y="520" class="text"><tspan x="700">Authenticated</tspan><tspan x="700" dy="30">account?</tspan></text>
+
+  <path d="M565 530 H300 V640" class="noline"/>
+  <text x="390" y="515" class="label" fill="#d73535">No</text>
+  <rect x="145" y="640" width="310" height="90" class="shape"/>
+  <text x="300" y="678" class="small"><tspan x="300">Register / log in</tspan><tspan x="300" dy="27">or recover password</tspan></text>
+  <path d="M300 730 V770 H700 V610" class="line"/>
+  <path d="M835 530 H1110 V640" class="yesline"/>
+  <text x="895" y="515" class="label" fill="#159447">Yes</text>
+
+  <polygon points="1110,640 1245,720 1110,800 975,720" class="shape"/>
+  <text x="1110" y="710" class="text"><tspan x="1110">User role?</tspan></text>
+
+  <!-- User branch -->
+  <path d="M975 720 H700 V850" class="yesline"/>
+  <text x="850" y="705" class="label" fill="#159447">Regular user</text>
+  <rect x="520" y="850" width="360" height="100" class="shape"/>
+  <text x="700" y="890" class="small"><tspan x="700">Onboarding</tspan><tspan x="700" dy="27">Baseline + ESS/ISI + model questions</tspan></text>
+  <path d="M700 950 V995" class="line"/>
+  <polygon points="700,995 835,1075 700,1155 565,1075" class="shape"/>
+  <text x="700" y="1065" class="small"><tspan x="700">Required setup</tspan><tspan x="700" dy="26">complete?</tspan></text>
+  <path d="M565 1075 H390 V1170" class="noline"/>
+  <text x="465" y="1058" class="label" fill="#d73535">No</text>
+  <rect x="210" y="1170" width="360" height="90" class="shape"/>
+  <text x="390" y="1208" class="small"><tspan x="390">Complete missing</tspan><tspan x="390" dy="27">profile or assessments</tspan></text>
+  <path d="M390 1260 V1295 H700 V1155" class="line"/>
+  <path d="M835 1075 H1030 V1170" class="yesline"/>
+  <text x="875" y="1058" class="label" fill="#159447">Yes</text>
+  <rect x="850" y="1170" width="360" height="90" class="shape"/>
+  <text x="1030" y="1208" class="small"><tspan x="1030">User dashboard</tspan><tspan x="1030" dy="27">and monitoring status</tspan></text>
+  <path d="M1030 1260 V1320 H700" class="line"/>
+
+  <!-- Admin branch -->
+  <path d="M1245 720 H1320 V850" class="yesline"/>
+  <text x="1260" y="705" class="label" fill="#159447">Admin / Super Admin</text>
+  <rect x="1135" y="850" width="250" height="90" class="shape"/>
+  <text x="1260" y="888" class="small"><tspan x="1260">Admin dashboard</tspan><tspan x="1260" dy="27">Users + reports</tspan></text>
+  <path d="M1260 940 V1010" class="line"/>
+  <polygon points="1260,1010 1370,1075 1260,1140 1150,1075" class="shape"/>
+  <text x="1260" y="1065" class="small"><tspan x="1260">Analyze data?</tspan></text>
+  <path d="M1150 1075 H1030 V1430" class="yesline"/>
+  <text x="1085" y="1058" class="label" fill="#159447">Yes</text>
+  <rect x="1110" y="1170" width="300" height="100" class="shape"/>
+  <text x="1260" y="1208" class="small"><tspan x="1260">Upload CSV/Excel</tspan><tspan x="1260" dy="27">or select saved diary</tspan></text>
+  <path d="M1260 1270 V1320 H1030 V1430" class="line"/>
+  <path d="M1370 1075 H1390 V1320 H1260" class="noline"/>
+  <text x="1375" y="1160" class="label" fill="#d73535">No</text>
+
+  <!-- shared journal -->
+  <rect x="475" y="1320" width="450" height="90" class="shape"/>
+  <text x="700" y="1358" class="small"><tspan x="700">Nightly check-in</tspan><tspan x="700" dy="27">sleep, habits, symptoms, notes</tspan></text>
+  <path d="M700 1410 V1455" class="line"/>
+  <polygon points="700,1455 850,1540 700,1625 550,1540" class="shape"/>
+  <text x="700" y="1530" class="small"><tspan x="700">Valid entry and</tspan><tspan x="700" dy="26">required inputs?</tspan></text>
+  <path d="M550 1540 H340 V1640" class="noline"/>
+  <text x="430" y="1522" class="label" fill="#d73535">No</text>
+  <rect x="150" y="1640" width="380" height="90" class="shape"/>
+  <text x="340" y="1678" class="small"><tspan x="340">Show validation message</tspan><tspan x="340" dy="27">save corrected entry</tspan></text>
+  <path d="M340 1730 V1765 H700 V1625" class="line"/>
+  <path d="M850 1540 H1030 V1640" class="yesline"/>
+  <text x="900" y="1522" class="label" fill="#159447">Yes</text>
+  <rect x="850" y="1640" width="360" height="90" class="shape"/>
+  <text x="1030" y="1678" class="small"><tspan x="1030">Save daily log</tspan><tspan x="1030" dy="27">database + workbook</tspan></text>
+  <path d="M1030 1730 V1780 H700" class="line"/>
+  <path d="M700 1780 V1825" class="line"/>
+
+  <polygon points="700,1825 850,1910 700,1995 550,1910" class="shape"/>
+  <text x="700" y="1898" class="small"><tspan x="700">14/30 valid logs</tspan><tspan x="700" dy="26">and inputs ready?</tspan></text>
+  <path d="M550 1910 H300 V2010" class="noline"/>
+  <text x="420" y="1892" class="label" fill="#d73535">No</text>
+  <rect x="130" y="2010" width="340" height="90" class="shape"/>
+  <text x="300" y="2048" class="small"><tspan x="300">Continue monitoring</tspan><tspan x="300" dy="27">until milestone</tspan></text>
+  <path d="M300 2100 V2140 H700 V1995" class="line"/>
+  <path d="M850 1910 H1030 V2010" class="yesline"/>
+  <text x="900" y="1892" class="label" fill="#159447">Yes</text>
+  <rect x="850" y="2010" width="360" height="90" class="shape"/>
+  <text x="1030" y="2048" class="small"><tspan x="1030">Aggregate diary data</tspan><tspan x="1030" dy="27">and prepare 31 features</tspan></text>
+  <path d="M1030 2100 V2145" class="line"/>
+
+  <rect x="850" y="2145" width="360" height="90" class="shape"/>
+  <text x="1030" y="2183" class="small"><tspan x="1030">Validate encoded inputs</tspan><tspan x="1030" dy="27">and fitted preprocessing</tspan></text>
+  <path d="M1030 2235 V2280" class="line"/>
+
+  <rect x="800" y="2280" width="460" height="100" class="shape"/>
+  <text x="1030" y="2318" class="small"><tspan x="1030">Hybrid XGBoost + EBM</tspan><tspan x="1030" dy="27">predict class probabilities</tspan></text>
+  <path d="M1030 2380 V2425" class="line"/>
+
+  <rect x="800" y="2425" width="460" height="90" class="shape"/>
+  <text x="1030" y="2463" class="small"><tspan x="1030">Save prediction history</tspan><tspan x="1030" dy="27">display results and reports</tspan></text>
+
+  <!-- database symbols -->
+  <g transform="translate(60 430)"><path d="M0 20 C0 0 140 0 140 20 V95 C140 115 0 115 0 95 Z" class="shape"/><ellipse cx="70" cy="20" rx="70" ry="20" class="shape"/><text x="70" y="72" class="small">Account DB</text></g>
+  <g transform="translate(50 1570)"><path d="M0 20 C0 0 150 0 150 20 V95 C150 115 0 115 0 95 Z" class="shape"/><ellipse cx="75" cy="20" rx="75" ry="20" class="shape"/><text x="75" y="72" class="small">Sleep records</text></g>
+
+  <text x="700" y="2480" class="small" fill="#555">Figure 1: System Flowchart of Smart Sleep Sentinel</text>
+</svg>

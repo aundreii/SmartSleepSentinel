@@ -1,0 +1,13 @@
+﻿.privacy-card, .privacy-gate { padding: 24px; margin-block: 16px; }
+.privacy-gate { max-width: 760px; margin-inline: auto; }
+.privacy-notice { display: grid; gap: 12px; margin-block: 12px; line-height: 1.5; }
+.privacy-notice h3 { font-size: 1rem; margin-bottom: 3px; }
+.privacy-checkbox { display: flex !important; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.privacy-checkbox input[type="checkbox"] { width: auto; flex-shrink: 0; margin-top: 4px; }
+.privacy-card .form { margin-block: 12px; }
+.privacy-card select { display: block; padding: 8px; margin-top: 4px; max-width: 100%; }
+.privacy-request-list { padding-left: 0; list-style: none; }
+.privacy-request-list li { padding-block: 12px; border-top: 1px solid #e5eae5; overflow-wrap: anywhere; }
+.privacy-details { white-space: pre-wrap; }
+.privacy-pagination, .privacy-gate-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.privacy-notice-toggle { padding: 0; text-decoration: underline; }

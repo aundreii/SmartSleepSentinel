@@ -1,0 +1,613 @@
+{
+  "gender1": {
+    "variable": {
+      "id": "gender1",
+      "display_name": "Gender of the participant",
+      "description": "",
+      "type": "choices",
+      "domain": "gender",
+      "commonly_used": true
+    },
+    "options": [
+      {
+        "value": "0",
+        "display_name": "Female",
+        "description": ""
+      },
+      {
+        "value": "1",
+        "display_name": "Male",
+        "description": ""
+      }
+    ]
+  },
+  "race1c": {
+    "variable": {
+      "id": "race1c",
+      "display_name": "Race/ethnicity of the participant",
+      "description": "Note from MESA Coordinating Center: It is recommended that Investigators make use of the terminology \"race/ethnicity\" when publishing or presenting variable race1c results (e.g. descriptive summaries, associations, ...).  It has been noted that Chinese and Hispanic are not race groups, and that race itself is an ill-defined, non-scientific concept.",
+      "type": "choices",
+      "domain": "race",
+      "commonly_used": true
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "White, Caucasian",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Chinese American",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Black, African-American",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Hispanic",
+        "description": ""
+      }
+    ]
+  },
+  "smkstat5": {
+    "variable": {
+      "id": "smkstat5",
+      "display_name": "Current smoking status",
+      "description": "",
+      "type": "choices",
+      "domain": "smokingstatus",
+      "labels": [
+        "smoking"
+      ]
+    },
+    "options": [
+      {
+        "value": "0",
+        "display_name": "Never smoked",
+        "description": ""
+      },
+      {
+        "value": "1",
+        "display_name": "Former smoker quit more than 1 year ago",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Former smoker quit less than 1 year ago",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Current smoker",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Do not know",
+        "description": ""
+      }
+    ]
+  },
+  "cursmk5": {
+    "variable": {
+      "id": "cursmk5",
+      "display_name": "Smoked cigarettes in last 30 days",
+      "description": "",
+      "type": "choices",
+      "domain": "noyes",
+      "labels": [
+        "smoking"
+      ]
+    },
+    "options": [
+      {
+        "value": "0",
+        "display_name": "No",
+        "description": ""
+      },
+      {
+        "value": "1",
+        "display_name": "Yes",
+        "description": ""
+      }
+    ]
+  },
+  "wrksched5": {
+    "variable": {
+      "id": "wrksched5",
+      "display_name": "Usual work schedule",
+      "description": "Original question: *22. Which of the following best describes your usual work schedule?*",
+      "type": "choices",
+      "domain": "usualwork",
+      "labels": [
+        "work_schedule"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "Day shift",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Afternoon shift",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Night shift",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Split shift",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Irregular shift / on-call",
+        "description": ""
+      },
+      {
+        "value": "6",
+        "display_name": "Rotating shifts",
+        "description": ""
+      },
+      {
+        "value": "7",
+        "display_name": "Do not work",
+        "description": ""
+      }
+    ]
+  },
+  "extrahrs5": {
+    "variable": {
+      "id": "extrahrs5",
+      "display_name": "Days per month working extra hours beyong usual schedule",
+      "description": "Original question: *23. How many days per month do you work extra hours beyond your usual schedule?*",
+      "type": "integer",
+      "units": "days",
+      "labels": [
+        "work_schedule"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": []
+  },
+  "nap5": {
+    "variable": {
+      "id": "nap5",
+      "display_name": "Typical number of naps in a usual week from survey questionnaires",
+      "description": "Original question: *3. During a usual week, how many times do you nap for 5 minutes or more?*",
+      "type": "integer",
+      "units": "number of events",
+      "labels": [
+        "ttlnumnp_in_w7_f3"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": []
+  },
+  "hoostmeq5c": {
+    "variable": {
+      "id": "hoostmeq5c",
+      "display_name": "Modified Horne-Ostberg Morningness-Eveningness Questionnaire (MEQ) Score",
+      "description": "Calculated Summary score based on modified Horne-Ostberg Morningness-Eveningness Questionnaire. Participants with an MEQ >= 18 were considered to have a morning preference, those with an MEQ between 11 and 18 were considered to have an intermediate preference, and participants with an MEQ <= 11 were considered to have an evening preference. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738)<br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "integer",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_score"
+      ],
+      "commonly_used": true,
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": []
+  },
+  "trbleslpng5": {
+    "variable": {
+      "id": "trbleslpng5",
+      "display_name": "Women's Health Initiative Insomnia Rating Scale: Trouble falling asleep",
+      "description": "Item from the Women's Health Initiative Insomnia Rating Scale. [Levine et al. (2003)](https://psycnet.apa.org/record/2003-06188-004) <br><br> Original question: *The next questions ask about your sleep habits. Please choose one of the answers for each of the following questions. Pick the answer that best describes how often you experienced the situation in the past 4 weeks. 4. Did you have trouble falling asleep?* <br><br> [Search for all WHIIRS variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=whiirs)",
+      "type": "choices",
+      "domain": "freq4weeks",
+      "labels": [
+        "insomnia",
+        "whiirs",
+        "whiirs_1fallasleep",
+        "SleepHealth_insomnia"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "No, not in the past 4 weeks",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Yes, less than once a week",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Yes, 1 or 2 times a week",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Yes, 3 or 4 times a week",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Yes, 5 or more times a week",
+        "description": ""
+      }
+    ]
+  },
+  "wakeup5": {
+    "variable": {
+      "id": "wakeup5",
+      "display_name": "Women's Health Initiative Insomnia Rating Scale: Wake several times at night",
+      "description": "Item from the Women's Health Initiative Insomnia Rating Scale. [Levine et al. (2003)](https://psycnet.apa.org/record/2003-06188-004) <br><br> Original question: *The next questions ask about your sleep habits. Please choose one of the answers for each of the following questions. Pick the answer that best describes how often you experienced the situation in the past 4 weeks. 5. Did you wake up several times a night?* <br><br> [Search for all WHIIRS variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=whiirs)",
+      "type": "choices",
+      "domain": "freq4weeks",
+      "labels": [
+        "insomnia",
+        "whiirs",
+        "whiirs_2freqwake",
+        "SleepHealth_insomnia"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "No, not in the past 4 weeks",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Yes, less than once a week",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Yes, 1 or 2 times a week",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Yes, 3 or 4 times a week",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Yes, 5 or more times a week",
+        "description": ""
+      }
+    ]
+  },
+  "wakeearly5": {
+    "variable": {
+      "id": "wakeearly5",
+      "display_name": "Women's Health Initiative Insomnia Rating Scale: Wake earlier than planned",
+      "description": "Item from the Women's Health Initiative Insomnia Rating Scale. [Levine et al. (2003)](https://psycnet.apa.org/record/2003-06188-004) <br><br> Original question: *The next questions ask about your sleep habits. Please choose one of the answers for each of the following questions. Pick the answer that best describes how often you experienced the situation in the past 4 weeks. 6. Did you wake up earlier than you planned to?* <br><br> [Search for all WHIIRS variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=whiirs)",
+      "type": "choices",
+      "domain": "freq4weeks",
+      "labels": [
+        "insomnia",
+        "whiirs",
+        "whiirs_3earlywake"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "No, not in the past 4 weeks",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Yes, less than once a week",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Yes, 1 or 2 times a week",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Yes, 3 or 4 times a week",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Yes, 5 or more times a week",
+        "description": ""
+      }
+    ]
+  },
+  "sleepy5": {
+    "variable": {
+      "id": "sleepy5",
+      "display_name": "Frequency of excessive sleepiness during the day in the last 4 weeks",
+      "description": "Original question: *The next questions ask about your sleep habits. Please choose one of the answers for each of the following questions. Pick the answer that best describes how often you experienced the situation in the past 4 weeks. 10. Did you feel overly sleepy during the day?* ",
+      "type": "choices",
+      "domain": "freq4weeks",
+      "labels": [
+        "subjective_sleepiness",
+        "nhanes_15sleepy"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "No, not in the past 4 weeks",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Yes, less than once a week",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Yes, 1 or 2 times a week",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Yes, 3 or 4 times a week",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Yes, 5 or more times a week",
+        "description": ""
+      }
+    ]
+  },
+  "tired5": {
+    "variable": {
+      "id": "tired5",
+      "display_name": "Horne-Ostberg Morningness-Eveningness Questionnaire: Tiredness during first half-hour after waking",
+      "description": "Item from the modified Horne-Ostberg Morningness-Eveningness Questionnaire. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738) <br><br> Original question: *17. During the first half hour after having woken in the morning, how  tired do you feel?* <br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "choices",
+      "domain": "tiredafter",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_08tired"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "Very tired",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Fairly tired",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Fairly refreshed",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Very refreshed",
+        "description": ""
+      }
+    ]
+  },
+  "feelngbstr5": {
+    "variable": {
+      "id": "feelngbstr5",
+      "display_name": "Horne-Ostberg Morningness-Eveningness Questionnaire: Ideal scheduled wake time",
+      "description": "Item from the modified Horne-Ostberg Morningness-Eveningness Questionnaire. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738) <br><br> Original question: *16. Considering only your own \"feeling best\" rhythm, at what time would you get up if you were entirely free to plan your day?* <br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "choices",
+      "domain": "feelingbest",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_02wake"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "5:00 - 6:30 AM",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "6:30 - 7:45 AM",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "7:45 - 9:45 AM",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "9:45 - 11:00 AM",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "After 11:00 AM",
+        "description": ""
+      }
+    ]
+  },
+  "feelngbstpk5": {
+    "variable": {
+      "id": "feelngbstpk5",
+      "display_name": "Horne-Ostberg Morningness-Eveningness Questionnaire: Time of day reaching \"feeling best\" peak",
+      "description": "Item from the modified Horne-Ostberg Morningness-Eveningness Questionnaire. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738) <br><br> Original question: *19. At what time of the day do you think that you reach your \"feeling best\" peak?* <br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "choices",
+      "domain": "feelingpeak",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_19feelbest"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "5:00 - 8:00 AM",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "8:00 - 10:00 AM",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "10:00 - 4:45 PM",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "4:45 - 9:45 PM",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "After 9:45 PM",
+        "description": ""
+      }
+    ]
+  },
+  "types5": {
+    "variable": {
+      "id": "types5",
+      "display_name": "Horne-Ostberg Morningness-Eveningness Questionnaire: Morning or evening type",
+      "description": "Item from the modified Horne-Ostberg Morningness-Eveningness Questionnaire. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738) <br><br> Original question: *20. One hears about \"morning\" and \"evening\" types of people. Which ONE of these types do you consider yourself to be?* <br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "choices",
+      "domain": "persontype",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_04type"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "Definitely a morning type",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "Rather more a morning than an evening type",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "Rather more an evening than a morning type",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "Definitely an evening type",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "Neither a morning or an evening type",
+        "description": ""
+      }
+    ]
+  },
+  "mosttired4": {
+    "variable": {
+      "id": "mosttired4",
+      "display_name": "Horne-Ostberg Morningness-Eveningness Questionnaire: Time of evening you need sleep",
+      "description": "Item from the modified Horne-Ostberg Morningness-Eveningness Questionnaire. [Horne JA and Ostberg O, 1976 (PubMed ID: 1027738)](https://www.ncbi.nlm.nih.gov/pubmed/1027738) <br><br> Original question: *18. At what time in the evening do you feel most tired and, as a result, most in need of sleep?* <br><br> [Search for all HOMEQ variables within this dataset](https://sleepdata.org/datasets/mesa/variables?search=homeq)",
+      "type": "choices",
+      "domain": "mosttired",
+      "labels": [
+        "chronotype",
+        "homeq",
+        "homeq_09needslp"
+      ],
+      "forms": [
+        "mesa_sleep_questionnaire"
+      ]
+    },
+    "options": [
+      {
+        "value": "1",
+        "display_name": "8:00 - 9:00 PM",
+        "description": ""
+      },
+      {
+        "value": "2",
+        "display_name": "9:00 - 10:15 PM",
+        "description": ""
+      },
+      {
+        "value": "3",
+        "display_name": "10:15 - 12:45 AM",
+        "description": ""
+      },
+      {
+        "value": "4",
+        "display_name": "12:45 - 2:00 AM",
+        "description": ""
+      },
+      {
+        "value": "5",
+        "display_name": "After 2:00 AM",
+        "description": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+sleepage5c,gender1,race1c,bmi5c,smkstat5,cursmk5,wrksched5,extrahrs5,nap5,epslpscl5c,hoostmeq5c,trbleslpng5,wakeup5,wakeearly5,sleepy5,tired5,bedtmwkday5c_minutes,bedtmwkend5c_minutes,waketmwkday5c_minutes,waketmwkend5c_minutes,weekday_sleep_hours,weekend_sleep_hours,average_sleep_duration,sleep_duration_difference,bedtime_shift_minutes,wake_time_shift_minutes,maximum_schedule_shift,social_jetlag_minutes,weekday_sleep_midpoint,weekend_sleep_midpoint,sleep_midpoint_shift
+60,1,1,25,0,0,1,0,0,5,16,0,0,0,0,0,1380,1380,420,420,8,8,8,0,0,0,0,0,180,180,0
+60,1,1,25,0,0,1,0,0,15,16,0,0,0,3,0,1380,1380,420,420,8,8,8,0,0,0,0,0,180,180,0
+60,1,1,25,0,0,1,0,0,5,16,3,3,0,0,3,1380,1380,420,420,8,8,8,0,0,0,0,0,180,180,0
