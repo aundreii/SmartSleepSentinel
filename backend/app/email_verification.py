@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, update
 from sqlalchemy.exc import IntegrityError
 
+from app.account_email_template import render_account_email
 from app.privacy import utc_now
 
 logger = logging.getLogger(__name__)
@@ -36,10 +37,11 @@ def send_link(recipient: str, token: str) -> bool:
         'Open this link in the browser where you signed up, then select Verify email. '
         'If necessary, sign in with the account you just created.',
         'This link expires in 24 hours. If you did not create this account, you can ignore this email.',
+        action='Verify email',
     )
 
 
-def send_account_email(recipient, subject, fragment, token, instructions, expiry_notice):
+def send_account_email(recipient, subject, fragment, token, instructions, expiry_notice, *, action):
     try:
         host = os.environ['SMTP_HOST']
         sender = os.environ['SMTP_FROM']
@@ -58,7 +60,9 @@ def send_account_email(recipient, subject, fragment, token, instructions, expiry
         message['From'] = sender
         message['To'] = recipient
         message['Subject'] = subject
-        message.set_content(f'{instructions}\n\n{origin}/#{fragment}={token}\n\n{expiry_notice}')
+        link = f'{origin}/#{fragment}={token}'
+        message.set_content(f'{instructions}\n\n{link}\n\n{expiry_notice}')
+        message.add_alternative(render_account_email(action, instructions, expiry_notice, link), subtype='html')
         context = ssl.create_default_context()
         connection = (
             smtplib.SMTP_SSL(host, port, timeout=8, context=context) if mode == 'ssl'

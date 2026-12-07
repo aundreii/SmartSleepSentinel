@@ -72,7 +72,7 @@ export default function App() {
     return () => {clearInterval(timer);window.removeEventListener('assessment-required', requireAssessment);window.removeEventListener('focus',check);};
   }, [user?.id,user?.email_verification_required,user?.privacy_required,user?.assessment_required]);
   const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('reset-password'));
-  const [requestingRecovery, setRequestingRecovery] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState<'forgot' | 'change' | null>(null);
   useEffect(() => {
     function readResetLink() {
       const token = new URLSearchParams(window.location.hash.slice(1)).get('reset-password');
@@ -261,7 +261,33 @@ export default function App() {
   async function saveLog(e: FormEvent<HTMLFormElement>) { e.preventDefault(); setBusy(true); setError(''); const values = Object.fromEntries(new FormData(e.currentTarget)); const payload = { ...values, ...Object.fromEntries(['latency', 'awakenings', 'quality', 'sleepiness', 'naps', 'caffeine'].map(k => [k, Number(values[k])])), ...Object.fromEntries(['screen_time_before_bed_minutes', 'stress_level', 'alcohol_intake_servings', 'physical_activity_minutes'].map(k => [k, values[k] === '' ? null : Number(values[k])])) }; try { const saved=await api<{prediction_status?:{message:string}}>('/logs', 'PUT', payload); await refresh(user!); setEditing(null); setNotice('Your sleep log has been saved. '+(saved.prediction_status?.message??'')); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } }
   async function submitReport() { if (!user) { setAuth('login'); return; } setBusy(true); try { await api('/reports', 'POST', { period }); await refresh(user!); setNotice('Your report is now available to the Super Admin.'); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } }
   function logout(){setLogoutError('');setConfirmLogout(true);}
-  async function confirmSignOut() { if(loggingOut)return;setLoggingOut(true);setLogoutError('');try { await api('/auth/logout', 'POST'); setConfirmLogout(false); setUser(null); setShowHome(true); window.location.hash = 'home'; setLogs([]); setNotice(''); setError(''); setMenu(false); setReports([]); setPatients([]); setSelected(null); setPage('Overview'); } catch { setLogoutError('Could not log out. Please try again.'); } finally {setLoggingOut(false);} }
+  function clearSignedInWorkspace() {
+    setConfirmLogout(false);
+    setUser(null);
+    setShowHome(true);
+    window.location.hash = 'home';
+    setLogs([]);
+    setNotice('');
+    setError('');
+    setMenu(false);
+    setReports([]);
+    setPatients([]);
+    setSelected(null);
+    setPage('Overview');
+  }
+  async function confirmSignOut() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    setLogoutError('');
+    try {
+      await api('/auth/logout', 'POST');
+      clearSignedInWorkspace();
+    } catch {
+      setLogoutError('Could not log out. Please try again.');
+    } finally {
+      setLoggingOut(false);
+    }
+  }
   const chart = [...visibleLogs].reverse().map(l => ({ ...l, label: dateLabel(l.date, true), bedtimeHour: Number(l.bedtime.slice(0, 2)) + Number(l.bedtime.slice(3)) / 60 + (Number(l.bedtime.slice(0, 2)) < 12 ? 24 : 0) }));
   const periodControl = <div className="segmented">{[[1, 'Daily'], [14, '14 Days'], [30, 'Monthly']].map(([value, label]) => <button key={value} className={period === value ? 'active' : ''} onClick={() => { setPeriod(Number(value)); setLogPage(0); }}>{label}</button>)}</div>;
   const stats = <div className="stats-grid"><Stat icon={<Moon/>} label="Average sleep" value={visibleLogs.length ? hours(avg) : '—'} note="Estimated from your sleep logs" color="teal"/><Stat icon={<Heart/>} label="Sleep quality" value={visibleLogs.length ? quality.toFixed(1) : '—'} unit="/ 5" note="Your personal sleep rating" color="purple"/><Stat icon={<Clock3/>} label="Average bedtime" value={visibleLogs.length ? averageBedtime(visibleLogs) : '—'} note="A little consistency goes a long way" color="orange"/><Stat icon={<CalendarDays/>} label={isAdmin?"Nights in date range":"Valid logs for prediction"} value={isAdmin?String(visibleLogs.length):monitoring?String(monitoring.valid_log_count):'?'} unit={isAdmin?`/ ${period}`:monitoring?`/ ${monitoring.valid_log_count<=14?14:30}`:undefined} note={isAdmin?"Within the selected calendar period":!monitoring?"Loading prediction progress...":monitoring.awaiting_restart?"Period reset; your next log starts again":monitoring.valid_log_count>=30?"30-log milestone reached":monitoring.valid_log_count===14?"14-log minimum reached; next milestone: 30":monitoring.valid_log_count>14?"Progress toward the 30-log prediction":"Non-consecutive logs in your active period"} color="blue"/></div>;
@@ -323,7 +349,7 @@ export default function App() {
   {page === 'How it works' && <><section className="hero-card info-hero"><div className="hero-copy"><span className="pill">YOUR SLEEP, BETTER UNDERSTOOD</span><h2>A calmer way to<br/>care for your rest.</h2><p>Smart Sleep Sentinel connects everyday observations<br/>with a clearer view of your sleep over time.</p><button onClick={beginSignup}>Create your account <ArrowRight size={17}/></button></div><Moon size={110} className="info-moon"/></section><div className="steps-grid">{[['01', 'Make yourself at home', 'Create your account and start your own private sleep journal.'], ['02', 'Check in each morning', 'Record your sleep times, how you feel, and anything worth remembering.'], ['03', 'See and share your patterns', 'Explore your trends and submit reports to your Super Admin.']].map(([n, title, text]) => <section className="card step" key={n}><span>{n}</span><h2>{title}</h2><p>{text}</p></section>)}</div><div className="model-note"><ShieldCheck/><p>This platform supports sleep tracking and conversations with your care team. It does not provide a diagnosis. Experimental model analysis is available separately to Super Admins.</p></div></>}
   {page === 'Data analysis' && isSuperAdmin && <Analysis readiness={user_id=>api('/admin/users/'+user_id+'/model-readiness')} predictSaved={user_id => api<ModelResult>('/admin/analysis/users/' + user_id + '/predict', 'POST')} predictWorkbook={(workbook_base64, user_id) => api<ModelResult>('/admin/analysis/workbook', 'POST', { workbook_base64, user_id })} users={patients} status={() => api<ModelStatus>('/admin/analysis/model')} predict={(csv_text, user_id) => api<ModelResult>('/admin/analysis/predict', 'POST', { csv_text, user_id })}/>}
   {(page === 'Profile & assessments' || page === 'Account') && !isAdmin && <Records api={api}/>}
-  {page === 'Account' && <section className="card account-card"><span className="avatar large">{activeUser.name[0]}</span><h2>{activeUser.name}</h2><p>{activeUser.email}</p><span className="pill">{isSuperAdmin ? 'Super Admin' : isAdmin ? 'Care staff' : 'User account'}</span><p>Your sleep records and submitted reports are saved to your account.</p><button className="outline-btn" onClick={logout}><LogOut size={16}/> Log out</button></section>}
+  {page === 'Account' && <section className="card account-card"><span className="avatar large">{activeUser.name[0]}</span><h2>{activeUser.name}</h2><p>{activeUser.email}</p><span className="pill">{isSuperAdmin ? 'Super Admin' : isAdmin ? 'Care staff' : 'User account'}</span><p>Your sleep records and submitted reports are saved to your account.</p>{!isAdmin && <button type="button" className="outline-btn" onClick={() => setRecoveryMode('change')}>Change password</button>}<button className="outline-btn" onClick={logout}><LogOut size={16}/> Log out</button></section>}
   {page === 'Account' && !isAdmin && <section className="card"><h2>Optional sleep reports</h2><p>Submit a saved snapshot of your sleep logs for your Super Admin to review. Choose today, the last 14 calendar days, or the last 30 calendar days. Only available entries are included.</p><p>Later diary edits do not change a submitted snapshot. Reports are optional and do not trigger predictions.</p><button type="button" className="outline-btn" onClick={()=>navigate('Reports')}><ClipboardList size={16}/> Open reports</button></section>}
 
   {page === 'Account' && !isAdmin && <>
@@ -337,11 +363,12 @@ export default function App() {
     {noticeContent}
     {user && (user.email_verification_required || (!user.privacy_required && user.assessment_required)) && <PrivacyRequests api={api}/>}
   </Modal>}
-  {(resetToken || requestingRecovery) && <Modal
-    title={resetToken ? 'Reset your password' : 'Recover your account'}
-    close={() => { setResetToken(null); setRequestingRecovery(false); }}
+  {(resetToken || recoveryMode) && <Modal
+    title={resetToken ? 'Reset your password' : recoveryMode === 'change' ? 'Change password' : 'Recover your account'}
+    close={() => { setResetToken(null); setRecoveryMode(null); }}
   >
-    <AccountRecovery key={resetToken || 'request'} api={api} token={resetToken}/>
+    <AccountRecovery key={resetToken || recoveryMode} api={api} token={resetToken} onSignOut={clearSignedInWorkspace}
+      accountEmail={recoveryMode === 'change' ? user?.email : undefined}/>
   </Modal>}
   {signupNeedsConsent && <Modal key="signup-privacy" title="Privacy notice" close={closeAuth}>
     {noticeContent}
@@ -351,7 +378,7 @@ export default function App() {
     </form>}
     <button className="admin-link" onClick={closeAuth}>Back to home</button>
   </Modal>}
-  {auth && !signupNeedsConsent && !resetToken && !requestingRecovery && <Modal key="auth" title={auth === 'register' ? 'Start your sleep journey' : auth === 'admin' ? 'Super Admin Log In' : 'Welcome back'} close={closeAuth}>
+  {auth && !signupNeedsConsent && !resetToken && !recoveryMode && <Modal key="auth" title={auth === 'register' ? 'Start your sleep journey' : auth === 'admin' ? 'Super Admin Log In' : 'Welcome back'} close={closeAuth}>
     <p className="modal-description">{auth === 'register' ? 'A small step toward understanding your nights.' : 'Your sleep workspace is right here.'}</p>
     <form onSubmit={authenticate} className="form">
       {auth === 'register' && <>
@@ -366,9 +393,9 @@ export default function App() {
         <Password label="Confirm password" name="confirm"/>
       </>}
       {error && <div className="error" role="alert">{error}</div>}
-      <button className="primary-btn full" disabled={busy}>{busy ? 'Please wait?' : auth === 'register' ? 'Create account' : 'Log In'}<ArrowRight size={17}/></button>
+      <button className="primary-btn full" disabled={busy}>{busy ? 'Please wait' : auth === 'register' ? 'Create account' : 'Log In'}<ArrowRight size={17}/></button>
     </form>
-    {auth === 'login' && <button className="text-btn" onClick={() => { closeAuth(); setRequestingRecovery(true); }}>Forgot password?</button>}
+    {auth === 'login' && <button className="text-btn" onClick={() => { closeAuth(); setRecoveryMode('forgot'); }}>Forgot password?</button>}
     <div className="auth-switch">{auth === 'register' ? 'Already have an account?' : 'New to Smart Sleep Sentinel?'} <button onClick={() => {
       if (auth !== 'register') {
         beginSignup();

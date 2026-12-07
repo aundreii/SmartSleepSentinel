@@ -971,9 +971,13 @@ def test_signup_email_verification_and_resend(monkeypatch):
         assert user.post('/api/auth/verify-email', json={'token': second_token}).status_code == 400
 
 
-def test_verification_message_uses_tls_and_public_origin(monkeypatch):
+@pytest.mark.parametrize(('fragment', 'action', 'expiry'), [
+    ('verify-email', 'Verify email', '24 hours'),
+    ('reset-password', 'Reset password', '30 minutes'),
+])
+def test_account_email_uses_tls_and_branded_alternatives(monkeypatch, fragment, action, expiry):
     from unittest.mock import MagicMock
-    from app import email_verification
+    from app import account_recovery, email_verification
 
     monkeypatch.setenv('SMTP_HOST', 'smtp.example.com')
     monkeypatch.setenv('SMTP_PORT', '587')
@@ -986,12 +990,18 @@ def test_verification_message_uses_tls_and_public_origin(monkeypatch):
     relay.__enter__.return_value = relay
     monkeypatch.setattr(email_verification.smtplib, 'SMTP', lambda *args, **kwargs: relay)
     token = email_verification.new_token()
-    assert email_verification.send_link('user@example.com', token)
+    send = email_verification.send_link if fragment == 'verify-email' else account_recovery.send_reset
+    assert send('user@example.com', token)
     relay.starttls.assert_called_once()
     relay.login.assert_called_once_with('relay-user', 'test-password')
     message = relay.send_message.call_args.args[0]
     assert message['To'] == 'user@example.com'
-    assert f'https://sleep.example.com/#verify-email={token}' in message.get_content()
+    link = f'https://sleep.example.com/#{fragment}={token}'
+    plain = message.get_body(preferencelist=('plain',)).get_content()
+    html = message.get_body(preferencelist=('html',)).get_content()
+    assert link in plain and expiry in plain
+    assert f'href="{link}"' in html and expiry in html
+    assert f'>{action}</a>' in html and 'Smart Sleep Sentinel' in html
 
 def test_staff_mfa_assignments_and_sensitive_access_audit():
     from app.main import AuditEvent, CareAssignment
@@ -1058,12 +1068,16 @@ def test_recovery_generic_response_and_single_use_revokes_sessions(monkeypatch):
         accepted = anonymous.post('/api/auth/recovery', json={'email': email})
         assert unknown.status_code == accepted.status_code == 202
         assert unknown.json() == accepted.json()
-        assert anonymous.post('/api/auth/recovery', json={'email': email}).status_code == 202
+        assert anonymous.post('/api/auth/change-password').status_code == 401
+        change = signed_in.post('/api/auth/change-password', json={'email': 'other-recipient@example.com'})
+        assert change.status_code == 202
         assert [recipient for recipient, _ in messages] == [email, email]
         _, token = messages[0]
         _, other_token = messages[1]
         data = {'token': token, 'password': 'a-new-test-password-123'}
-        assert anonymous.post('/api/auth/reset-password', json=data).status_code == 200
+        reset = signed_in.post('/api/auth/reset-password', json=data)
+        assert reset.status_code == 200 and reset.json()['signed_out']
+        assert 'Max-Age=0' in reset.headers['set-cookie']
         assert anonymous.post('/api/auth/reset-password', json=data).status_code == 400
         assert anonymous.post('/api/auth/reset-password', json=data | {'token': other_token}).status_code == 400
         assert signed_in.get('/api/auth/me').status_code == 401

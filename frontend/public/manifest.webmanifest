@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Smart Sleep Sentinel",
+  "short_name": "Sleep Sentinel",
+  "description": "Track your sleep, understand your patterns, and share your progress.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f7",
+  "theme_color": "#153e43",
+  "icons": [
+    {
+      "src": "/icons/sleep-sentinel-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sleep-sentinel-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

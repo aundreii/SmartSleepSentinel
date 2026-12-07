@@ -176,8 +176,28 @@ Run the latest Alembic migration (0005 or later) for migration-managed deploymen
 ## Production security and care accounts
 
 - Set APP_ENV=production, APP_PUBLIC_ORIGIN to the public HTTPS frontend origin, and ALLOWED_ORIGINS to explicit HTTPS origins. The API refuses HTTP in this mode, sets HSTS on HTTPS responses, and always marks its session cookie Secure. Serve the built frontend behind the same HTTPS proxy and redirect public HTTP traffic to HTTPS there. If the proxy terminates TLS, keep the backend private and configure Uvicorn to trust forwarded headers only from the proxy address. Configure the proxy to overwrite forwarded client IP and protocol headers with values it has determined. The API uses the resulting client IP for shared SQL login limits alongside the account limit.
-- SMTP must be configured in production. Confirm that both signup verification and Forgot password email links open the public app before opening registration. Password recovery is available for verified regular users. A successful reset consumes outstanding links and signs out active sessions. Use the local reset_admin_password command for privileged account recovery and re-enroll the authenticator separately if it was lost.
+- SMTP must be configured in production. Confirm that both signup verification and Forgot password email links open the public app before opening registration. Verified regular users can request a reset from Forgot password or use Change password in Account to send a link to their verified address. A successful password change consumes outstanding links and signs out active sessions. Use the local reset_admin_password command for privileged account recovery and re-enroll the authenticator separately if it was lost.
 - From the backend folder, run python -m app.manage_staff enroll ADMIN_EMAIL with the same Python environment and database configuration as the API. In a private terminal, enter the setup key in a time-based authenticator app and confirm the current six-digit code. Before signing in, wait for the next code. Re-enrollment rotates the key and revokes sessions. Protect the account database and its backups with encryption and restricted operator access, since they contain authenticator secrets. Existing admin sessions must sign in again using MFA.
 - To provision a care staff account, run python -m app.manage_staff create STAFF_EMAIL, then python -m app.manage_staff enroll STAFF_EMAIL. Run python -m app.manage_staff assign STAFF_EMAIL USER_EMAIL to grant access to a user's diary and submitted reports. Use unassign with the same arguments to revoke it. Care staff sign in through Super Admin access. Super Admins retain workspace-wide access and can run model analyses and handle privacy requests.
 - Run python -m app.manage_staff audit --limit 100 to inspect recent audit entries. Entries record the actor, affected account, event, time, and report ID where applicable. They omit sleep notes, passwords, and auth tokens. Restrict direct database and workbook access and manage audit retention and protected backups. Report review records an attempt before touching the workbook and records completion after the save.
 - The privacy notice now describes assigned care staff and audit logging. Regular users review its updated version before continuing.
+
+## Install on a phone and receive app updates
+
+Smart Sleep Sentinel is an installable web app. Build the frontend with npm run build from the frontend folder. Deploy frontend/dist to the public HTTPS origin and route /api on that origin to FastAPI. Open the public address in the phone browser and use Install app or Add to Home Screen. Verification and password reset links must use this same public address.
+
+To release an update, build and deploy the frontend again at the same address. Deploy any backend changes to the same API location and apply database migrations when the release requires them. Configure the host to send Cache-Control: no-cache for the frontend HTML and manifest so the browser checks for the latest version. Vite's versioned assets can use long-lived caching. Keep previous build assets available during a rollout if you can, since an open screen may still reference them. At the next online launch or reload, the installed app loads the deployed version. A Git push makes the update available to your host once a deployment workflow is connected.
+
+The installed app requires an internet connection. It registers no service worker and stores no offline copies of sleep records.
+
+## Android APK for testing
+
+The Android package in mobile/android is a signed test app. It opens Smart Sleep Sentinel in its own Android window and connects directly to the HTTPS workspace address entered on first launch. Updates deployed to that address appear when the workspace is reopened or reloaded. Changes to the Android shell require a new APK.
+
+Build on Windows with a JDK, Android SDK API 36, and Android SDK Build Tools 36.0.0. From the project folder, run:
+
+    powershell -ExecutionPolicy Bypass -File mobile/android/build-apk.ps1 -SdkRoot "PATH_TO_ANDROID_SDK" -JavaHome "PATH_TO_JDK"
+
+The output is mobile/android/build/Smart-Sleep-Sentinel.apk and requires Android 8 or later. Use a trusted test HTTPS workspace for the first launch. For a verification or reset email, copy its link and use Open verification or reset link from the app menu. For downloads the Android web view cannot save, use Open in browser.
+
+The build creates a local test signing key. Preserve that key and its password file privately to install later test builds over this one. Store distribution requires a release build and release signing.

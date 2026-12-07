@@ -510,3 +510,43 @@ test('verified users can recover their account from an emailed link', async ({pa
   const login = await page.request.post('/api/auth/login', {data: {email, password: 'updated-test-password'}});
   expect(login.status()).toBe(200);
 });
+
+test('signed-in users change passwords through their verified account email', async ({page}) => {
+  const email = 'change-' + randomUUID() + '@example.com';
+  const registration = await registerVerified(page, {data: {
+    name: 'Password Change Test', email, password: 'original-test-password',
+    notice_version: '2', health_consent: true,
+  }});
+  expect(registration.status()).toBe(201);
+  expect((await page.request.put('/api/profile', {data: {age: 25, baseline_confirmed: true}})).ok()).toBeTruthy();
+  expect((await page.request.post('/api/onboarding', {data: {
+    ess_answers: Array(8).fill(0), isi_answers: Array(7).fill(0),
+  }})).ok()).toBeTruthy();
+  const schema = await (await page.request.get('/api/model-inputs')).json();
+  expect((await page.request.put('/api/model-inputs', {data: {
+    answers: Object.fromEntries(schema.questions.map((question: {key: string}) => [question.key, 1])),
+  }})).ok()).toBeTruthy();
+
+  await page.goto('/#dashboard');
+  const mobileMenu = page.getByRole('button', {name: 'Open menu'});
+  if (await mobileMenu.isVisible()) await mobileMenu.click();
+  await page.getByRole('button', {name: /Password Change Test/}).click();
+  await page.getByRole('button', {name: 'Change password', exact: true}).click();
+  const change = page.getByRole('dialog', {name: 'Change password'});
+  await expect(change.getByText(email, {exact: true})).toBeVisible();
+  await expect(change.getByRole('textbox')).toHaveCount(0);
+  await change.getByRole('button', {name: 'Send change link'}).click();
+  await expect(change.getByRole('status')).toContainText('Check your account email');
+
+  const emailLink = await page.request.get('/api/test/reset-link', {params: {email}});
+  expect(emailLink.ok()).toBeTruthy();
+  await page.goto((await emailLink.json()).location);
+  const reset = page.getByRole('dialog', {name: 'Reset your password'});
+  await reset.getByLabel('New password', {exact: true}).fill('updated-test-password');
+  await reset.getByLabel('Confirm new password').fill('updated-test-password');
+  await reset.getByRole('button', {name: 'Save new password'}).click();
+  await expect(reset.getByRole('status')).toContainText('Your password was reset.');
+  expect((await page.request.get('/api/auth/me')).status()).toBe(401);
+  await reset.getByRole('button', {name: 'Close dialog'}).click();
+  await expect(page.getByRole('button', {name: 'Log In', exact: true})).toBeVisible();
+});
